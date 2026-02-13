@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Catalogo | StyleHub</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <h1>StyleHub</h1>
+    <nav>
+      <a href="./index.html">Home</a>
+      <a href="./listagem.html">Catalogo</a>
+      <a href="./cadastro.html">Novo item</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <section class="card">
+      <h2>Pecas e acessorios cadastrados</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Nome da peca/acessorio</th>
+            <th>Preco</th>
+            <th>Descricao</th>
+          </tr>
+        </thead>
+        <tbody id="produtos-body">
+          <tr>
+            <td colspan="4">Carregando...</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+  </main>
+
+  <script src="./config.js"></script>
+  <script src="./listagem.js"></script>
+</body>
+</html>
+
+
+
