@@ -7,6 +7,30 @@ function formatarPreco(valor) {
   });
 }
 
+async function excluirProduto(id, nome) {
+  const confirmar = window.confirm(`Deseja excluir o produto "${nome}"?`);
+  if (!confirmar) return;
+
+  try {
+    const resposta = await fetch(`${API_BASE_URL}/produtos/${id}`, {
+      method: "DELETE",
+    });
+
+    if (!resposta.ok) {
+      if (resposta.status === 404) {
+        alert("Produto nao encontrado.");
+      } else {
+        alert("Nao foi possivel excluir o produto.");
+      }
+      return;
+    }
+
+    await carregarProdutos();
+  } catch (_error) {
+    alert("Erro ao excluir produto.");
+  }
+}
+
 async function carregarProdutos() {
   const grid = document.querySelector(".grid");
   if (!grid) return;
@@ -31,6 +55,17 @@ async function carregarProdutos() {
             <p>${produto.descricao || "Sem descricao."}</p>
             <div class="meta">
               <span>ID ${produto.id}</span>
+              <button
+                class="btn-excluir"
+                data-id="${produto.id}"
+                data-nome="${produto.nome ?? "produto"}"
+                title="Excluir produto"
+                aria-label="Excluir ${produto.nome ?? "produto"}"
+              >
+                <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                  <path d="M9 3h6l1 2h4v2H4V5h4l1-2zm-2 6h2v9H7V9zm4 0h2v9h-2V9zm4 0h2v9h-2V9z" />
+                </svg>
+              </button>
             </div>
           </article>
         `
@@ -40,5 +75,20 @@ async function carregarProdutos() {
     grid.innerHTML = '<article class="card"><p>Erro ao carregar produtos.</p></article>';
   }
 }
+
+document.addEventListener("click", (event) => {
+  const botaoExcluir = event.target.closest(".btn-excluir");
+  if (!botaoExcluir) return;
+
+  const id = Number(botaoExcluir.dataset.id);
+  const nome = botaoExcluir.dataset.nome || "produto";
+
+  if (!Number.isInteger(id) || id <= 0) {
+    alert("ID invalido para exclusao.");
+    return;
+  }
+
+  excluirProduto(id, nome);
+});
 
 carregarProdutos();
