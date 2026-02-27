@@ -16,7 +16,7 @@ async function excluirProduto(id, nome) {
       method: "DELETE",
     });
 
-    if (!resposta.ok) {
+    if (!resposta.ok || resposta.status !== 204) {
       if (resposta.status === 404) {
         alert("Produto nao encontrado.");
       } else {
@@ -26,6 +26,7 @@ async function excluirProduto(id, nome) {
     }
 
     await carregarProdutos();
+    alert("Produto excluido com sucesso.");
   } catch (_error) {
     alert("Erro ao excluir produto.");
   }
@@ -92,3 +93,4 @@ document.addEventListener("click", (event) => {
 });
 
 carregarProdutos();
+

@@ -30,8 +30,10 @@ if (form) {
 
       form.reset();
       alert('Produto cadastrado com sucesso.');
+      window.location.href = 'produtos.html';
     } catch (_error) {
       alert('Erro ao cadastrar produto.');
     }
   });
 }
+
